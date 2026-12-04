@@ -73,7 +73,32 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Page text for crawlers and no-JS visitors; React replaces it on start. Keep in step with
+           public/llms.txt and the chain menu (src/components/TopBar.jsx). -->
+      <header><a href="https://gembait.com"><strong>GEMBA IT</strong></a> · <strong>NFTViewer</strong></header>
+      <main>
+        <h1>NFTViewer — multi-chain NFT gallery</h1>
+        <p>Browse NFTs by wallet or contract address across 20 EVM networks. Paste an address, pick a chain, and the gallery loads with metadata, images and a full-screen lightbox. No signup, no wallet connect, no tracking — a read-only viewer. This page needs JavaScript to search.</p>
+        <h2>Chains</h2>
+        <p><strong>Mainnets:</strong> Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Linea, Fantom, Cronos, Gnosis, Moonbeam, Gemba.</p>
+        <p><strong>Testnets:</strong> Sepolia, Holesky, Polygon Amoy, BSC Testnet, Arbitrum Sepolia, Base Sepolia, Gemba Testnet.</p>
+        <h2>Where the data comes from</h2>
+        <ul>
+          <li>The Alchemy NFT API, through our backend (no API key needed from you): Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Gnosis, Sepolia, Polygon Amoy, BSC Testnet, Arbitrum Sepolia, Base Sepolia.</li>
+          <li>Gemba and Gemba Testnet: Gembascan (Blockscout) and the chain's RPC.</li>
+          <li>Linea, Fantom, Cronos, Moonbeam, Holesky: read directly from the contracts over RPC, so a wallet search there needs the collection's contract address.</li>
+          <li>When an indexer is missing metadata (for example a freshly minted collection), the backend reads tokenURI on-chain and fills it in; older animated HTML NFTs render through a patched proxy.</li>
+        </ul>
+        <h2>How it works</h2>
+        <ol>
+          <li>Enter a wallet or contract address.</li>
+          <li>Select the chain.</li>
+          <li>Browse the paginated grid; open any NFT for its metadata.</li>
+        </ol>
+      </main>
+      <footer><p>Built by <a href="https://gembait.com">GEMBA IT</a> (GEMBA EOOD, Varna, Bulgaria) · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/ivanovslavy/nftviewer">Source on GitHub</a></p></footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
