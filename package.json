@@ -2,7 +2,7 @@
   "name": "nft-viewer",
   "version": "1.0.0",
   "private": true,
-  "description": "NFT Gallery Viewer - Moralis powered",
+  "description": "NFT Gallery Viewer - Alchemy NFT API + on-chain fallback",
   "workspaces": ["client", "server"],
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",

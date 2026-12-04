@@ -2,7 +2,7 @@
 
 > Multi-chain NFT gallery browser. Lightweight, private, no wallet connection required. Part of the GEMBA IT ecosystem.
 
-NFTViewer lets anyone browse a wallet's NFT collection across five EVM networks. Paste a wallet address, pick a chain, and the gallery loads with metadata, images, and a full-screen lightbox. There is no signup, no wallet connect, no tracking — just a fast read-only viewer.
+NFTViewer lets anyone browse NFTs by wallet or contract address across 20 EVM networks (13 mainnets, 7 testnets). Paste a wallet address, pick a chain, and the gallery loads with metadata, images, and a full-screen lightbox. There is no signup, no wallet connect, no tracking — just a fast read-only viewer.
 
 ## URLs
 
@@ -10,8 +10,10 @@ NFTViewer lets anyone browse a wallet's NFT collection across five EVM networks.
 
 ## Quick facts
 
-- Supported chains: Ethereum, Polygon, Base, BSC, Arbitrum
-- Data source: Moralis API, proxied by a server-side backend (no user API key required)
+- Chains in the menu — mainnets: Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Linea, Fantom, Cronos, Gnosis, Moonbeam and Gemba; testnets: Sepolia, Holesky, Polygon Amoy, BSC Testnet, Arbitrum Sepolia, Base Sepolia and Gemba Testnet
+- Data source: the Alchemy NFT API (since 2026-11-10; Moralis before that), proxied by a server-side backend — no user API key required. Alchemy covers Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism and Gnosis, and the testnets Sepolia, Polygon Amoy, BSC Testnet, Arbitrum Sepolia and Base Sepolia
+- Gemba and Gemba Testnet: read from Gembascan (Blockscout) and the chain's RPC
+- Linea, Fantom, Cronos, Moonbeam and Holesky: no indexer — the backend reads the contracts directly over RPC, so a wallet search there needs the collection's contract address
 - Privacy: no wallet connection, no account, no tracking
 - Features: multi-chain search, filter to NFTs with images, full metadata lightbox, pagination
 - Fallback: when indexers are missing data for freshly minted collections, the backend reads tokenURI directly and enriches metadata on the fly
@@ -20,15 +22,15 @@ NFTViewer lets anyone browse a wallet's NFT collection across five EVM networks.
 ## How it works
 
 1. Enter any wallet or contract address
-2. Select the chain (Ethereum, Polygon, Base, BSC, Arbitrum)
-3. The backend queries Moralis, enriches missing metadata by reading tokenURI on-chain where needed
+2. Select the chain (any of the 20 in the menu)
+3. The backend queries the Alchemy NFT API (Gembascan for Gemba chains), enriches missing metadata by reading tokenURI on-chain where needed
 4. Results render as a paginated grid; click any NFT for the lightbox view with metadata
 
 ## Technology
 
 - Frontend: React, Vite
-- Backend: Node.js / Express server-side proxy for Moralis requests
-- Moralis API for indexed NFT data
+- Backend: Node.js / Express server-side proxy for the NFT API requests
+- Alchemy NFT API for indexed NFT data; Gembascan (Blockscout) for Gemba chains
 - Direct RPC fallback (ethers.js) when indexers lag
 
 ## Built by

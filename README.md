@@ -1,14 +1,14 @@
 # NFT Gallery Viewer
 
-A multi-chain NFT gallery and metadata viewer with Moralis API integration, direct RPC fallback, and support for interactive HTML-based NFTs (ERC-721 / ERC-1155).
+A multi-chain NFT gallery and metadata viewer on the Alchemy NFT API (Moralis until 2026-11-10), with Gembascan for the Gemba chains, direct RPC fallback, and support for interactive HTML-based NFTs (ERC-721 / ERC-1155).
 
-**Live instance:** [nftviewer.slavy.space](https://nftviewer.slavy.space)
+**Live instance:** [nftviewer.gembait.com](https://nftviewer.gembait.com)
 
 ## Overview
 
 NFT Gallery Viewer is a full-stack application for browsing, inspecting, and rendering NFTs across multiple EVM-compatible blockchains. It provides three query modes — wallet address, contract address, or both combined — and renders rich metadata including images, attributes, animation content, and embedded HTML ticket viewers.
 
-The application is designed to handle incomplete or delayed indexer data gracefully. When the Moralis API returns empty or partial results, the system falls back to direct RPC calls against on-chain contracts, fetches token URIs, resolves IPFS metadata, and enriches responses transparently.
+The application is designed to handle incomplete or delayed indexer data gracefully. When the NFT API (Alchemy) returns empty or partial results, the system falls back to direct RPC calls against on-chain contracts, fetches token URIs, resolves IPFS metadata, and enriches responses transparently.
 
 ## Architecture
 
@@ -19,7 +19,8 @@ Client (React 18 + Vite 6)
   v
 Server (Express.js, port 4002)
   |
-  |-- Moralis Web3 API (primary indexer)
+  |-- Alchemy NFT API (primary indexer, public chains)
+  |-- Gembascan / Blockscout API (Gemba chains)
   |-- Direct RPC via ethers.js (fallback)
   |-- IPFS Gateway (metadata + media resolution)
   |-- HTML Proxy (/api/nfts/render — patches legacy NFT HTML)
@@ -27,10 +28,10 @@ Server (Express.js, port 4002)
 
 ## Features
 
-- **Multi-chain support:** Ethereum, Polygon, BSC, Arbitrum, Base, Avalanche, Optimism, Linea + testnets (Sepolia, Amoy, …), **GembaBlockchain — mainnet (chainId 821206) & testnet (821207)**, localhost. Gemba chains are fetched via the GembaScan (Blockscout) API + direct RPC (Moralis does not index them).
+- **Multi-chain support (the menu):** 13 mainnets — Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Linea, Fantom, Cronos, Gnosis, Moonbeam, **Gemba (821206)** — and 7 testnets — Sepolia, Holesky, Polygon Amoy, BSC Testnet, Arbitrum Sepolia, Base Sepolia, **Gemba Testnet (821207)**. Alchemy serves Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Gnosis, Sepolia, Amoy, BSC Testnet, Arbitrum Sepolia and Base Sepolia; the Gemba chains come from the GembaScan (Blockscout) API + direct RPC; Linea, Fantom, Cronos, Moonbeam and Holesky are read over RPC only (wallet search needs a contract address there). Localhost (Hardhat) is offered only in `vite dev`.
 - **Three query modes:** Wallet Address (WA), Contract Address (CA), or WA+CA combined with server-side filtering
-- **Moralis + RPC dual-source:** Automatic fallback to direct contract calls when Moralis returns incomplete data
-- **Metadata enrichment:** Fetches tokenURI from on-chain contracts when Moralis omits metadata fields (name, image, animation_url)
+- **Alchemy + RPC dual-source:** Automatic fallback to direct contract calls when Alchemy returns incomplete data
+- **Metadata enrichment:** Fetches tokenURI from on-chain contracts when the indexer omits metadata fields (name, image, animation_url)
 - **IPFS resolution:** every `ipfs://` link is served by the backend at `/api/ipfs/<cid>/<path>` from the local Kubo API — our own content offline from the main node, third-party NFTs through a separate fetch-only node (`ipfs-fetch`, `127.0.0.1:5002`, no gateway). Images, video and JSON only; `ar://` maps to arweave.net
 - **Lightbox detail view:** Full metadata display with attributes, contract links, explorer URLs, and raw JSON export
 - **Interactive NFT rendering:** Detects `animation_url` HTML content and renders in embedded iframe with Image/Ticket view toggle
@@ -43,7 +44,7 @@ Server (Express.js, port 4002)
 |-----------|-------------------------------------|
 | Frontend  | React 18, Vite 6, CSS custom props |
 | Backend   | Node.js, Express.js                |
-| Blockchain| ethers.js v6, Moralis SDK v2        |
+| Blockchain| ethers.js v6, Alchemy NFT API (REST) |
 | Storage   | IPFS (self-hosted node + gateway)   |
 | Proxy     | Apache, Cloudflare DNS/SSL          |
 | Process   | systemd                             |
@@ -54,12 +55,12 @@ Server (Express.js, port 4002)
 Returns supported chains and chain group definitions.
 
 ### `GET /api/nfts/contract/:chain/:address`
-Fetches all NFTs for a given contract. Falls back to RPC scanning (ERC-1155 token IDs 1-100, ERC-721 via `tokenByIndex`) when Moralis returns empty results.
+Fetches all NFTs for a given contract. Falls back to RPC scanning (ERC-1155 token IDs 1-100, ERC-721 via `tokenByIndex`) when Alchemy returns empty results.
 
 Query parameters: `limit` (default 20), `cursor` (pagination)
 
 ### `GET /api/nfts/wallet/:chain/:address`
-Fetches all NFTs owned by a wallet. Supports optional `token_addresses` parameter for server-side contract filtering. Enriches results with on-chain metadata when Moralis data is incomplete.
+Fetches all NFTs owned by a wallet. Supports optional `token_addresses` parameter for server-side contract filtering. Enriches results with on-chain metadata when the indexer data is incomplete.
 
 Query parameters: `limit`, `cursor`, `token_addresses` (comma-separated)
 
@@ -74,7 +75,7 @@ Proxy endpoint that fetches NFT HTML content, applies runtime patches (navigatio
 Environment variables (`.env`):
 
 ```
-MORALIS_API_KEY=<moralis_api_key>
+ALCHEMY_API_KEYS=<key1>,<key2>   # one or more Alchemy keys, rotated on 401/403/429/5xx (or ALCHEMY_API_KEY)
 SEPOLIA_RPC=https://sepolia.infura.io/v3/<key>
 ETHEREUM_RPC=https://ethereum-rpc.publicnode.com
 POLYGON_RPC=https://polygon-rpc.publicnode.com
@@ -120,9 +121,9 @@ sudo systemctl start nft-viewer
 
 The RPC fallback activates in two scenarios:
 
-1. **Moralis returns an error or empty result set** for a known contract — the system scans token IDs directly via `uri()` (ERC-1155) or `tokenURI()` / `tokenByIndex()` (ERC-721).
+1. **Alchemy returns an error or empty result set** for a known contract — the system scans token IDs directly via `uri()` (ERC-1155) or `tokenURI()` / `tokenByIndex()` (ERC-721).
 
-2. **Moralis returns NFTs with missing metadata** (null tokenUri, null image, null animation_url) — the enrichment layer queries the contract for the token URI, fetches JSON metadata from IPFS, and backfills missing fields.
+2. **Alchemy returns NFTs with missing metadata** (null tokenUri, null image, null animation_url) — the enrichment layer queries the contract for the token URI, fetches JSON metadata from IPFS, and backfills missing fields.
 
 This ensures NFTs are visible even when newly minted contracts have not yet been indexed.
 
@@ -140,11 +141,11 @@ This allows legacy immutable IPFS content to render correctly without requiring 
 ```
 nft-viewer/
   server/
-    index.js            # Express app entry, Moralis init
+    index.js            # Express app entry, Alchemy key check
     routes/
       nfts.js           # All API routes, RPC fallback, enrichment, HTML proxy
     config/
-      chains.js         # Chain definitions, Moralis chain mapping, explorer URLs
+      chains.js         # Chain definitions, indexer vs RPC-only chains, explorer URLs
   client/
     src/
       App.jsx           # Main app, query mode logic, chain selector

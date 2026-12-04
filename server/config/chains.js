@@ -1,5 +1,6 @@
-// Moralis EVM API supported chains
-// Docs: https://docs.moralis.io/supported-chains
+// Chains offered by NFTViewer. NFT data: the Alchemy NFT API where it serves the chain (lib/alchemy.js),
+// Gembascan/Blockscout + RPC for the Gemba chains (rpcOnly), direct RPC for the rest.
+// (getMoralisChain keeps its old name: it only says "an indexer chain, not rpcOnly". Moralis was removed 2026-11-10.)
 
 const chains = {
   // ── Mainnets ──────────────────────────────────────

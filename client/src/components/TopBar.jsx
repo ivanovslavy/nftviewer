@@ -25,9 +25,9 @@ const chainGroups = {
     { key: 'base_sepolia',     name: 'Base Sepolia' },
     { key: 'gemba_testnet',    name: 'Gemba Testnet' },
   ],
-  Local: [
-    { key: 'localhost', name: 'Localhost' },
-  ],
+  // Localhost (a Hardhat node on the backend's own 127.0.0.1:8545) only in `vite dev`: nothing runs
+  // there in production, so the public menu does not offer it.
+  ...(import.meta.env.DEV ? { Local: [{ key: 'localhost', name: 'Localhost' }] } : {}),
 };
 
 const LIMITS = [20, 50, 100];
