@@ -117,6 +117,18 @@ sudo systemctl enable nft-viewer
 sudo systemctl start nft-viewer
 ```
 
+## Share card (Open Graph)
+
+The site is one page (`/`), with one share card: `client/public/og/nftviewer.png` (1200×630).
+`npm run build` in `client/` does it automatically:
+
+1. `scripts/generate-og-image.mjs` redraws the card from the page's own `og:title` / `og:description` / `og:url` in `client/index.html` (flat background + palette PNG, ~20–40 KB, so WhatsApp shows the large preview; needs the Inter font, `fonts-inter`, on the build host);
+2. `vite build`;
+3. `scripts/check-og.mjs` fails the build (exit 1, red banner) if a URL in `dist/sitemap.xml` has no own `og:image`, two pages share one, the image is missing, over 100 KB, not 1200×630, `og:image:type/width/height` do not match the file, `twitter:image` differs, or the URL has no `?v=` cache-buster.
+
+When the card changes visibly, bump `?v=` in `og:image` and `twitter:image` in `client/index.html`. A new page needs its own card and a sitemap entry, or the check stops the build.
+Production: `cd /nftviewer/client && npm run build` as the owner; `nftviewer-react.service` serves `client/dist` with `serve`, no restart needed.
+
 ## RPC Fallback Logic
 
 The RPC fallback activates in two scenarios:

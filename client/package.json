@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node scripts/generate-og-image.mjs && vite build && node scripts/check-og.mjs",
+    "preview": "vite preview",
+    "og:build": "node scripts/generate-og-image.mjs",
+    "og:check": "node scripts/check-og.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -15,6 +17,7 @@
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.34.5",
     "vite": "^6.0.3"
   }
 }
