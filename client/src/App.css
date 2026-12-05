@@ -862,3 +862,8 @@ body::before {
   height: 100%;
   border: none;
 }
+
+/* Footer: the link to the GEMBA IT product hub (2026-12-05) */
+.site-footer { text-align: center; padding: 24px 16px 32px; font-size: 13px; }
+.site-footer a { color: var(--text-muted); text-decoration: none; }
+.site-footer a:hover { color: var(--text-secondary); }

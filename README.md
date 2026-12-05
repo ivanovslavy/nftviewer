@@ -126,6 +126,14 @@ The site is one page (`/`), with one share card: `client/public/og/nftviewer.png
 2. `vite build`;
 3. `scripts/check-og.mjs` fails the build (exit 1, red banner) if a URL in `dist/sitemap.xml` has no own `og:image`, two pages share one, the image is missing, over 100 KB, not 1200×630, `og:image:type/width/height` do not match the file, `twitter:image` differs, or the URL has no `?v=` cache-buster.
 
+**GEMBA IT brand (2026-12-05):** NFTViewer is a GEMBA IT product. The JSON-LD in `client/index.html` uses the one
+canonical company object, the same on every GEMBA IT product —
+`{"@type":"Organization","@id":"https://gembait.com/#organization","name":"GEMBA IT","legalName":"GEMBA EOOD","url":"https://gembait.com"}` —
+as the Organization block and as `publisher`/`author` of the SoftwareApplication and WebSite; `alternateName: "NFT Viewer"`
+(data only — titles/descriptions unchanged). The footer (no-JS text in `index.html` and the app's `site-footer` in
+`App.jsx`) says "A GEMBA IT product" → `https://gembait.com/en/products`; `llms.txt` says "A product by GEMBA IT (gembait.com)".
+After a change bump `<lastmod>` in `client/public/sitemap.xml`.
+
 When the card changes visibly, bump `?v=` in `og:image` and `twitter:image` in `client/index.html`. A new page needs its own card and a sitemap entry, or the check stops the build.
 Production: `cd /nftviewer/client && npm run build` as the owner; `nftviewer-react.service` serves `client/dist` with `serve`, no restart needed.
 

@@ -104,6 +104,10 @@ export default function App() {
           </div>
         )}
       </div>
+      {/* The link to the GEMBA IT product hub (brand brief 2026-12-05) */}
+      <footer className="site-footer">
+        <a href="https://gembait.com/en/products">A GEMBA IT product</a>
+      </footer>
       {selectedNFT && (<Lightbox nft={selectedNFT} chain={chain} onClose={() => setSelectedNFT(null)} />)}
     </>
   );

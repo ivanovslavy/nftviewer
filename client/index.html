@@ -41,14 +41,10 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://gembait.com/#organization",
       "name": "GEMBA IT",
       "legalName": "GEMBA EOOD",
-      "url": "https://gembait.com",
-      "logo": "https://gembait.com/favicon.svg",
-      "sameAs": [
-        "https://github.com/ivanovslavy",
-        "https://www.linkedin.com/in/slavy-ivanov"
-      ]
+      "url": "https://gembait.com"
     }
     </script>
     <script type="application/ld+json">
@@ -56,11 +52,13 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "NFTViewer",
+      "alternateName": "NFT Viewer",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "Web Browser",
       "description": "Multi-chain NFT gallery browser. Search a wallet or contract address across 13 EVM mainnets (Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Linea, Fantom, Cronos, Gnosis, Moonbeam and Gemba) and 7 testnets (Sepolia, Holesky, Polygon Amoy, BSC Testnet, Arbitrum Sepolia, Base Sepolia and Gemba Testnet). NFT data from the Alchemy NFT API, Gemba chains from Gembascan, direct on-chain reads as fallback. Lightweight and private.",
       "url": "https://nftviewer.gembait.com",
-      "author": { "@type": "Organization", "name": "GEMBA IT", "url": "https://gembait.com" },
+      "author": { "@type": "Organization", "@id": "https://gembait.com/#organization", "name": "GEMBA IT", "legalName": "GEMBA EOOD", "url": "https://gembait.com" },
+      "publisher": { "@type": "Organization", "@id": "https://gembait.com/#organization", "name": "GEMBA IT", "legalName": "GEMBA EOOD", "url": "https://gembait.com" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
     }
     </script>
@@ -69,8 +67,9 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "NFTViewer",
+      "alternateName": "NFT Viewer",
       "url": "https://nftviewer.gembait.com",
-      "publisher": { "@type": "Organization", "name": "GEMBA IT", "url": "https://gembait.com" }
+      "publisher": { "@type": "Organization", "@id": "https://gembait.com/#organization", "name": "GEMBA IT", "legalName": "GEMBA EOOD", "url": "https://gembait.com" }
     }
     </script>
   </head>
@@ -99,7 +98,7 @@
           <li>Browse the paginated grid; open any NFT for its metadata.</li>
         </ol>
       </main>
-      <footer><p>Built by <a href="https://gembait.com">GEMBA IT</a> (GEMBA EOOD, Varna, Bulgaria) · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/ivanovslavy/nftviewer">Source on GitHub</a></p></footer>
+      <footer><p><a href="https://gembait.com/en/products">A GEMBA IT product</a> (GEMBA EOOD, Varna, Bulgaria) · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/ivanovslavy/nftviewer">Source on GitHub</a></p></footer>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
