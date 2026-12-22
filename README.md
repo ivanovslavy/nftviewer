@@ -128,7 +128,7 @@ The site is one page (`/`), with one share card: `client/public/og/nftviewer.png
 
 **GEMBA IT brand (2026-12-05):** NFTViewer is a GEMBA IT product. The JSON-LD in `client/index.html` uses the one
 canonical company object, the same on every GEMBA IT product —
-`{"@type":"Organization","@id":"https://gembait.com/#organization","name":"GEMBA IT","legalName":"GEMBA EOOD","url":"https://gembait.com"}` —
+`{"@type":"Organization","@id":"https://gembait.com/#organization","name":"GEMBA IT","legalName":"GEMBA LTD","url":"https://gembait.com"}` —
 as the Organization block and as `publisher`/`author` of the SoftwareApplication and WebSite; `alternateName: "NFT Viewer"`
 (data only — titles/descriptions unchanged). The footer (no-JS text in `index.html` and the app's `site-footer` in
 `App.jsx`) says "A GEMBA IT product" → `https://gembait.com/en/products`; `llms.txt` says "A product by GEMBA IT (gembait.com)".

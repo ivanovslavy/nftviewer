@@ -36,5 +36,5 @@ NFTViewer lets anyone browse NFTs by wallet or contract address across 20 EVM ne
 ## Built by
 
 GEMBA IT — https://gembait.com (NFTViewer, also written "NFT Viewer", is a GEMBA IT product; all products: https://gembait.com/en/products)
-Parent company: GEMBA EOOD (Varna, Bulgaria)
+Parent company: GEMBA LTD (Varna, Bulgaria)
 Contact: contacts@gembait.com
