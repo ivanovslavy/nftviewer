@@ -47,7 +47,7 @@ async function start() {
       console.log(`✓ NFT provider: Alchemy (${alchemyKeyCount} key${alchemyKeyCount > 1 ? 's, rotating' : ''})`);
     }
 
-    app.listen(PORT, () => {
+    app.listen(PORT, process.env.BIND_HOST || '127.0.0.1', () => {
       console.log(`\n🖼  NFT Viewer API running on http://localhost:${PORT}`);
       console.log(`   Health: http://localhost:${PORT}/api/health`);
       console.log(`   Chains: http://localhost:${PORT}/api/chains\n`);
